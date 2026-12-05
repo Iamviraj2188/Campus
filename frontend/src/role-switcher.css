@@ -1,0 +1,46 @@
+.role-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 10px 0 12px;
+  border: 1px solid #d7d9e3;
+  border-radius: 8px;
+  background: #f2f5fc;
+  color: #5d6271;
+  white-space: nowrap;
+}
+
+.role-picker > span {
+  font: 600 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .07em;
+}
+
+.role-picker select {
+  min-width: 94px;
+  padding: 0 20px 0 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #0037b0;
+  font: 600 12px 'Work Sans', sans-serif;
+  cursor: pointer;
+}
+
+.role-picker select:focus-visible {
+  outline: 2px solid #8ba6ff;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  .role-picker {
+    min-height: 35px;
+    padding-inline: 9px;
+  }
+
+  .role-picker select {
+    min-width: 82px;
+    font-size: 11px;
+  }
+}

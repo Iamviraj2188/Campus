@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse — Student View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#3F6A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#AEF35E',
+        'on-secondary-container': '#1E3700',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#5C1900',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FC',
+        'on-background': '#191C1E',
+        'surface': '#F7F9FC',
+        'surface-dim': '#D8DADD',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F7',
+        'surface-container': '#ECEEF1',
+        'surface-container-high': '#E6E8EB',
+        'surface-container-highest': '#E0E3E6',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F4',
+        'inverse-primary': '#B7C4FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;family=Work+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">QuadPulse</span>
+              <span class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">CAMPUS EVENT CONNECT</span>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live database connected" class="inline-block w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+            <span class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">DB Connected • No Auth Required</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label data-component-id="select-native-id" data-component-type="select" data-component-variant="native" class="flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded px-3 py-1.5">
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">database</span>
+            <span class="font-label text-label-md text-on-surface-variant shrink-0" data-design-text-token="label-md">users.id</span>
+            <select id="db-id-select" aria-label="Database user ID" class="bg-transparent border-0 p-0 pr-7 font-mono text-mono-md text-on-surface focus:ring-0 cursor-pointer">
+              <option value="841e2f90-0841-4c3d-9e12-001122334401">841e2f90...4401 • maya.patel@college.edu</option>
+              <option value="1094a8b2-1094-4d1e-8a21-001122334402">1094a8b2...4402 • liam.chen@college.edu</option>
+              <option value="2219c3d4-2219-4f8a-b310-001122334403">2219c3d4...4403 • zoe.brooks@college.edu</option>
+            </select>
+          </label>
+
+          <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex items-center gap-2 bg-secondary-container border border-outline-variant rounded px-3 py-1.5">
+            <span class="material-symbols-outlined text-on-secondary-container text-title-md shrink-0" aria-hidden="true">swap_horiz</span>
+            <span class="font-label text-label-md text-on-secondary-container shrink-0" data-design-text-token="label-md">Role</span>
+            <select id="role-select" aria-label="Switch active role" class="bg-transparent border-0 p-0 pr-7 font-label text-label-lg text-on-secondary-container focus:ring-0 cursor-pointer">
+              <option value="student" selected>student</option>
+              <option value="organizer">organizer</option>
+              <option value="admin">admin</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 pt-8 pb-24 flex flex-col gap-8">
+
+      <!-- Active Identity & Retention Banner -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">role: student</span>
+            <span id="active-id-badge" class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">841e2f90-0841-4c3d-9e12-001122334401</span>
+            <span id="active-email-badge" class="font-mono text-label-md text-primary" data-design-text-token="label-md">maya.patel@college.edu</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            What’s happening on campus this week
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Powered by GET /api/events and POST /api/registrations (201 Created / 409 Conflict).
+          </p>
+        </div>
+
+        <div class="px-4 py-2.5 rounded bg-surface-container-low border border-outline-variant flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">how_to_reg</span>
+          <div class="flex flex-col">
+            <span class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">GET /api/me/registrations</span>
+            <span id="streak-value" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">2 Active Registrations</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter events by category">
+          <button type="button" data-cat="All" class="cat-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">All Events</button>
+          <button type="button" data-cat="Tech &amp; AI" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary cursor-pointer">Tech &amp; AI</button>
+          <button type="button" data-cat="Music &amp; Arts" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary cursor-pointer">Music &amp; Arts</button>
+          <button type="button" data-cat="Career" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary cursor-pointer">Career</button>
+          <button type="button" data-cat="Sports" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary cursor-pointer">Sports</button>
+        </div>
+        <span id="visible-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">GET /api/events • 4 open</span>
+      </div>
+
+      <!-- Featured Event Hero -->
+      <section id="featured-event-slot" aria-label="Featured campus event"></section>
+
+      <!-- 2-Column Upcoming Event Grid -->
+      <section aria-label="Upcoming campus events">
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"></div>
+      </section>
+
+      <!-- Current User Registrations (GET /api/me/registrations) -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden" aria-label="My registrations">
+        <div class="px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Registrations</h2>
+            <p class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">GET /api/me/registrations • registrations(id, user_id, event_id, created_at)</p>
+          </div>
+          <span id="my-reg-count" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-mono text-label-md tabular-nums" data-design-text-token="label-md">2 rows</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                <th class="py-3 px-6">registrations.id</th>
+                <th class="py-3 px-6">events.title</th>
+                <th class="py-3 px-6">event_id</th>
+                <th class="py-3 px-6">created_at</th>
+              </tr>
+            </thead>
+            <tbody id="my-registrations-tbody" class="divide-y divide-outline-variant font-body text-body-md text-on-surface"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Live Action Toast -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-40 px-4 py-3 rounded bg-inverse-surface text-inverse-on-surface font-label text-label-lg items-center gap-2.5 border border-outline-variant">
+      <span class="material-symbols-outlined text-secondary-container text-title-md" aria-hidden="true">check_circle</span>
+      <span id="toast-msg" data-design-text-token="label-lg">Action completed</span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="6282f37e435aea3a===../../images/event_hackathon.jpg|||70cefc5224883389===../../images/event_acoustic.jpg|||55fb7feca784c8b0===../../images/event_career_expo.jpg|||6282f37e435aea3a===../../images/event_hackathon.jpg">
+    const USERS = {
+      '841e2f90-0841-4c3d-9e12-001122334401': { email: 'maya.patel@college.edu', role: 'student' },
+      '1094a8b2-1094-4d1e-8a21-001122334402': { email: 'liam.chen@college.edu', role: 'student' },
+      '2219c3d4-2219-4f8a-b310-001122334403': { email: 'zoe.brooks@college.edu', role: 'student' }
+    };
+
+    const EVENTS = [
+      {
+        id: 'evt-4020-9a1b-4c3d-8e11',
+        title: 'Midnight Hackathon Kickoff',
+        category: 'Tech & AI',
+        venue: 'Engineering Hall 204',
+        datetime: 'Fri 7:00 PM',
+        organizer_id: 'org-0112-7b2c-4d1e-9f01',
+        registered: 142,
+        capacity: 160,
+        status: 'open',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBjbbqQaCHiogOvvWU0__InzoBOy_-VQME4lIlX2j_BW0I0P9EBWgwwyZdM9I3dLUY6_obaxCbUULA9lHq4I9sVQ5qgFVdIRF_R8GnqYsg8l3I261dmM3DHaC8tkuF25Q921LuLbg93Jva-AciExKCo18hXlemVj_1o43AaFOMxrgtt0myq-LBCyq-CeSaLx2HDUplgR9LKZ8T5s455OYw5uEbzyv7G5SJs1OOQdxC6iD9pS5D23Idjg30',
+        desc: 'Build a campus utility in 24 hours. Free pizza, hardware lab access, and mentor office hours.'
+      },
+      {
+        id: 'evt-4080-2d4e-4f5a-9b22',
+        title: 'Open Mic & Acoustic Night',
+        category: 'Music & Arts',
+        venue: 'Student Union Stage',
+        datetime: 'Sat 8:00 PM',
+        organizer_id: 'org-0205-8c3d-4e2f-a102',
+        registered: 88,
+        capacity: 100,
+        status: 'open',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrD8IO9MrI2Vfhxv7vbL13VfbXSyvPFGoPXojvg_JvZEtO1co2o9cs29CXTIWTxHMpumC6kZwpPb52okoq78Xfa-INN0_aIsO9ko2dDR2KPzdVdZNTXUAEv0ks9m31mFZ_ECaVM0avPREWMbNVoY7iwWH3p4i3gV8-AVd0cySvygM9vYmLX8sFiycdy89x7dEze1qcYGRUpFBNA-Xl4TUY1bKlVqXF8hx9y9jj94q4qCDkE_orVvC_KOkw',
+        desc: 'Live indie sets from student bands, espresso bar, and open sign-up slots.'
+      },
+      {
+        id: 'evt-4150-3e5f-4a6b-8c33',
+        title: 'Spring Career & Club Mixer',
+        category: 'Career',
+        venue: 'Quad Pavilion',
+        datetime: 'Thu 5:30 PM',
+        organizer_id: 'org-0112-7b2c-4d1e-9f01',
+        registered: 116,
+        capacity: 150,
+        status: 'open',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBqaJFREDANRYjqoHrK3dPhaABoizk1jue1V9ebeo6Irj4AtY9pVxGfZ6D2Wjr9FshkjZtD8bbWOzVigmFNQb1Ga17S8pyxGNTVNU8DLx_Fzu-Dr7qRGbnsIZhq4Hw1Nvx6vQRSDPnBISUjAv-9oX9Q65z_I_IDsl7JPrSBXTHtomKYBaAh2vFzZgUPUE1pqfcxduCcHT637jDxQvi7SFEMYUWytU4yHI_XG8geQ3nMeQ8qSI3ifnczyFmnqg',
+        desc: 'Meet 25+ alumni founders, student lab leads, and summer internship recruiters.'
+      },
+      {
+        id: 'evt-4210-4f6a-4b7c-9d44',
+        title: 'Intramural 3v3 Twilight Hoops',
+        category: 'Sports',
+        venue: 'Rec Center Court B',
+        datetime: 'Sun 6:00 PM',
+        organizer_id: 'org-0205-8c3d-4e2f-a102',
+        registered: 48,
+        capacity: 48,
+        status: 'full',
+        image: '',
+        desc: 'Fast-paced bracket tournament with live DJ, hydration station, and trophy points.'
+      }
+    ];
+
+    const REGISTRATIONS = [
+      { id: 'reg-9001-aa11', user_id: '841e2f90-0841-4c3d-9e12-001122334401', event_id: 'evt-4020-9a1b-4c3d-8e11', created_at: '2026-12-04T18:12:00Z' },
+      { id: 'reg-9002-bb22', user_id: '841e2f90-0841-4c3d-9e12-001122334401', event_id: 'evt-4150-3e5f-4a6b-8c33', created_at: '2026-12-04T19:45:00Z' }
+    ];
+
+    let currentUserId = '841e2f90-0841-4c3d-9e12-001122334401';
+    let currentCategory = 'All';
+
+    const dbIdSelect = document.getElementById('db-id-select');
+    const activeIdBadge = document.getElementById('active-id-badge');
+    const activeEmailBadge = document.getElementById('active-email-badge');
+    const streakValue = document.getElementById('streak-value');
+    const featuredSlot = document.getElementById('featured-event-slot');
+    const eventsGrid = document.getElementById('events-grid');
+    const visibleCount = document.getElementById('visible-count');
+    const myRegTbody = document.getElementById('my-registrations-tbody');
+    const myRegCount = document.getElementById('my-reg-count');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2600);
+    }
+
+    function createRegistration(eventId) {
+      const ev = EVENTS.find(e => e.id === eventId);
+      if (!ev) return;
+      const existing = REGISTRATIONS.find(r => r.user_id === currentUserId && r.event_id === eventId);
+      if (existing) {
+        showToast(`POST /api/registrations → 409 Conflict (Already registered)`);
+        return;
+      }
+      if (ev.registered >= ev.capacity || ev.status === 'full') {
+        showToast(`POST /api/registrations → 409 Conflict (Capacity full)`);
+        return;
+      }
+      REGISTRATIONS.unshift({
+        id: `reg-${Math.floor(1000 + Math.random() * 9000)}-cc33`,
+        user_id: currentUserId,
+        event_id: eventId,
+        created_at: new Date().toISOString()
+      });
+      ev.registered += 1;
+      if (ev.registered >= ev.capacity) ev.status = 'full';
+      showToast(`POST /api/registrations → 201 Created`);
+      renderAll();
+    }
+
+    function renderMyRegistrations() {
+      const mine = REGISTRATIONS.filter(r => r.user_id === currentUserId);
+      streakValue.textContent = `${mine.length} Active Registration${mine.length === 1 ? '' : 's'}`;
+      myRegCount.textContent = `${mine.length} row${mine.length === 1 ? '' : 's'}`;
+      myRegTbody.innerHTML = mine.length ? mine.map(r => {
+        const ev = EVENTS.find(e => e.id === r.event_id);
+        return `
+          <tr class="hover:bg-surface-container-low">
+            <td class="py-3 px-6 font-mono text-mono-md text-primary tabular-nums">${r.id}</td>
+            <td class="py-3 px-6 font-title text-title-md text-on-surface">${ev ? ev.title : r.event_id}</td>
+            <td class="py-3 px-6 font-mono text-mono-md text-on-surface-variant tabular-nums">${r.event_id}</td>
+            <td class="py-3 px-6 font-mono text-label-md text-on-surface-variant tabular-nums">${r.created_at}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="4" class="py-4 px-6 font-body text-body-md text-on-surface-variant">No registrations found for this user_id.</td></tr>`;
+    }
+
+    function renderEvents() {
+      const filtered = currentCategory === 'All' ? EVENTS : EVENTS.filter(e => e.category === currentCategory);
+      visibleCount.textContent = `GET /api/events • ${filtered.length} records`;
+      const featured = filtered[0];
+      const rest = filtered.slice(1);
+
+      if (featured) {
+        const spotsLeft = Math.max(0, featured.capacity - featured.registered);
+        const pct = Math.min(100, Math.round((featured.registered / featured.capacity) * 100));
+        const isReg = REGISTRATIONS.some(r => r.user_id === currentUserId && r.event_id === featured.id);
+        const badgeClass = spotsLeft <= 10 ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-secondary-container text-on-secondary-container';
+        featuredSlot.innerHTML = `
+          <article data-component-id="card-action-featured" data-component-type="card" data-component-variant="action" class="rounded bg-surface-container-lowest border border-outline-variant overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-primary transition-colors duration-state-change">
+            <div class="lg:col-span-5 bg-surface-container-low">
+              <img src="${featured.image || 'https://lh3.googleusercontent.com/aida/ALJJyrBjbbqQaCHiogOvvWU0__InzoBOy_-VQME4lIlX2j_BW0I0P9EBWgwwyZdM9I3dLUY6_obaxCbUULA9lHq4I9sVQ5qgFVdIRF_R8GnqYsg8l3I261dmM3DHaC8tkuF25Q921LuLbg93Jva-AciExKCo18hXlemVj_1o43AaFOMxrgtt0myq-LBCyq-CeSaLx2HDUplgR9LKZ8T5s455OYw5uEbzyv7G5SJs1OOQdxC6iD9pS5D23Idjg30'}" alt="${featured.title}" class="w-full h-64 lg:h-full object-cover">
+            </div>
+            <div class="lg:col-span-7 p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-label-md text-primary" data-design-text-token="label-md">GET /api/events/${featured.id} • status: ${featured.status}</span>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full ${badgeClass} font-mono text-label-md tabular-nums" data-design-text-token="label-md">${spotsLeft} spots left</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">${featured.title}</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">${featured.desc}</p>
+                <div class="flex flex-wrap items-center gap-4 font-mono text-label-md text-on-surface-variant pt-1">
+                  <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>${featured.datetime}</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>${featured.venue}</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant">
+                <div class="flex items-center justify-between font-mono text-mono-md text-on-surface tabular-nums">
+                  <span>${featured.registered} / ${featured.capacity} capacity</span>
+                  <span>${pct}% full</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: ${pct}%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4 pt-1">
+                  <span class="font-mono text-label-md text-on-surface-variant">organizer_id: ${featured.organizer_id}</span>
+                  <button type="button" onclick="createRegistration('${featured.id}')" class="px-5 py-2.5 rounded ${isReg ? 'bg-surface-container-low text-on-surface border border-outline-variant' : 'bg-primary text-on-primary hover:bg-primary-container'} font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">${isReg ? 'Registered (201)' : 'POST Register'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        featuredSlot.innerHTML = '';
+      }
+
+      eventsGrid.innerHTML = rest.map(ev => {
+        const spotsLeft = Math.max(0, ev.capacity - ev.registered);
+        const pct = Math.min(100, Math.round((ev.registered / ev.capacity) * 100));
+        const isReg = REGISTRATIONS.some(r => r.user_id === currentUserId && r.event_id === ev.id);
+        const badgeClass = spotsLeft <= 10 ? 'bg-tertiary-container text-on-tertiary-container' : 'bg-secondary-container text-on-secondary-container';
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between h-full hover:border-primary transition-colors duration-state-change">
+            ${ev.image ? `<img src="${ev.image}" alt="${ev.title}" class="w-full h-44 object-cover border-b border-outline-variant">` : ''}
+            <div class="p-5 flex flex-col gap-3 flex-1">
+              <header class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-label-md text-primary" data-design-text-token="label-md">${ev.id} • status: ${ev.status}</span>
+                  <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">${ev.title}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full ${badgeClass} font-mono text-label-md shrink-0 tabular-nums" data-design-text-token="label-md">${spotsLeft} spots left</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">${ev.desc}</p>
+              <div class="flex flex-col gap-2 mt-auto pt-2">
+                <div class="flex items-center justify-between font-mono text-label-md text-on-surface-variant tabular-nums">
+                  <span data-design-text-token="label-md">${ev.registered} / ${ev.capacity} capacity</span>
+                  <span data-design-text-token="label-md">${pct}% full</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: ${pct}%;"></div>
+                </div>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">${ev.venue}</span>
+                <span class="font-mono text-label-md text-on-surface-variant" data-design-text-token="label-md">${ev.datetime}</span>
+              </div>
+              <button type="button" onclick="createRegistration('${ev.id}')" class="px-4 py-2 rounded ${isReg ? 'bg-surface-container-lowest text-on-surface border border-outline-variant' : ev.status === 'full' ? 'bg-surface-container-high text-on-surface-variant border border-outline-variant' : 'bg-primary text-on-primary hover:bg-primary-container'} font-label text-label-lg transition-colors duration-state-change cursor-pointer shrink-0">
+                <span data-design-text-token="label-lg">${isReg ? 'Registered' : ev.status === 'full' ? 'Full (409)' : 'Register Now'}</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderEvents();
+      renderMyRegistrations();
+    }
+
+    dbIdSelect.addEventListener('change', (e) => {
+      currentUserId = e.target.value;
+      activeIdBadge.textContent = currentUserId;
+      activeEmailBadge.textContent = USERS[currentUserId]?.email || '';
+      renderAll();
+      showToast(`GET /api/me/registrations for ${currentUserId}`);
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          const active = b.dataset.cat === currentCategory;
+          b.className = active
+            ? 'cat-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+            : 'cat-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md hover:border-primary cursor-pointer';
+        });
+        renderEvents();
+      });
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
