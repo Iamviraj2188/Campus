@@ -194,3 +194,4 @@ def event_registrations(event_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+    
